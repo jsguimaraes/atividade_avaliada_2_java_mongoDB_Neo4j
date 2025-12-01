@@ -1,0 +1,42 @@
+version: '3.8'
+services:
+  # Banco de Documentos
+  mongodb:
+    image: mongo:latest
+    container_name: eventos-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=eventos_db
+    volumes:
+      - mongo_data:/data/db
+
+  # Banco de Grafos
+  neo4j:
+    image: neo4j:latest
+    container_name: eventos-neo4j
+    ports:
+      - "7474:7474" 
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/admin1234 # Usuário/Senha
+    volumes:
+      - neo4j_data:/data
+
+  # Banco Relacional
+  postgres:
+    image: postgres:13
+    container_name: eventos-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: eventos_sql_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  mongo_data:
+  neo4j_data:
+  postgres_data:
